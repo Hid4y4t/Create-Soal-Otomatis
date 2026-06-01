@@ -8,7 +8,7 @@ const app = express();
 const PORT = 3000;
 
 // PASTIKAN AWALAN ADALAH AIza (A, I kapital, z, a)
-const GEMINI_API_KEY = "AIzaSyBwhCB_RnzuIvnAhrane6HE-uBhS3l4do8"; 
+const 085752965610
 const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 
 // Konfigurasi kapasitas request (Maksimal dokumen 15MB)
