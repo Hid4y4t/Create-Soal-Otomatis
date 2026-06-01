@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>HIPROG PROJECT · AI HOTS Generator</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6 (CDN gratis & profesional) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Inter & Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: radial-gradient(circle at 10% 20%, rgba(248, 250, 255, 1) 0%, rgba(230, 240, 255, 0.8) 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 2rem 0 3rem;
+        }
+        /* modern smooth glassmorph */
+        .glass-deep {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0,0,0,0.02);
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        .glass-deep:hover {
+            box-shadow: 0 30px 50px -18px rgba(0, 0, 0, 0.15);
+        }
+        .hiprog-title {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0B2B5C, #1E4B7A, #2C6E9E);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+        .badge-soft {
+            background: rgba(13, 110, 253, 0.1);
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #0a58ca;
+            backdrop-filter: blur(2px);
+        }
+        .btn-hiprog {
+            background: linear-gradient(105deg, #0f3b7a, #0b2b5c);
+            border: none;
+            padding: 0.85rem 0;
+            font-weight: 700;
+            border-radius: 3rem;
+            transition: all 0.2s;
+            box-shadow: 0 6px 16px -6px rgba(11, 43, 92, 0.4);
+            letter-spacing: 0.3px;
+        }
+        .btn-hiprog:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(105deg, #134a8a, #0e3568);
+            box-shadow: 0 12px 22px -10px rgba(11, 43, 92, 0.5);
+        }
+        .btn-hiprog:active {
+            transform: translateY(1px);
+        }
+        .nav-pills-modern .nav-link {
+            border-radius: 2rem;
+            font-weight: 600;
+            padding: 0.65rem 1rem;
+            transition: 0.2s;
+            color: #1f3a5f;
+            background: #f1f4fa;
+            margin: 0 4px;
+        }
+        .nav-pills-modern .nav-link.active {
+            background: #0d6efd;
+            color: white;
+            box-shadow: 0 8px 18px -8px rgba(13,110,253,0.5);
+        }
+        .form-custom label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+            color: #1f2e4a;
+            letter-spacing: -0.2px;
+        }
+        .form-custom .form-control, .form-custom .form-select {
+            border-radius: 1.25rem;
+            border: 1px solid #e2e8f2;
+            padding: 0.7rem 1rem;
+            background: #ffffff;
+            transition: 0.2s;
+        }
+        .form-custom .form-control:focus, .form-custom .form-select:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 4px rgba(13,110,253,0.15);
+        }
+        .switch-soft .form-check-input {
+            width: 2.8rem;
+            height: 1.45rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            background-color: #cbd5e1;
+            border: none;
+        }
+        .switch-soft .form-check-input:checked {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+        .result-card {
+            border-radius: 1.75rem;
+            background: #ffffff;
+        }
+        .soal-modern {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            border: 1px solid #edf2f7;
+            transition: all 0.2s;
+        }
+        .soal-modern:hover {
+            border-color: #cddff7;
+            box-shadow: 0 12px 20px -12px rgba(0, 0, 0, 0.08);
+        }
+        .opsi-item {
+            background: #f9fbfe;
+            border-radius: 2rem;
+            padding: 0.7rem 1.2rem;
+            margin-bottom: 0.7rem;
+            border-left: 4px solid #0d6efd;
+            font-size: 0.9rem;
+        }
+        .ringkasan-modern {
+            background: linear-gradient(115deg, #F0F7FF, #FFFFFF);
+            border-radius: 1.5rem;
+            border-left: 5px solid #2b7e6b;
+        }
+        .loader-hiprog {
+            display: inline-flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        footer {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+        @media (max-width: 768px) {
+            body { padding: 1.2rem 0 2rem; }
+            .glass-deep { border-radius: 1.5rem; }
+        }
+        .fa, .fas, .far, .fab {
+            font-size: inherit;
+        }
+        .icon-bg {
+            background: rgba(13,110,253,0.08);
+            border-radius: 12px;
+            padding: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .tab-modern-content {
+            background: #fefefe;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        hr {
+            opacity: 0.4;
+        }
+        .text-gradient {
+            background: linear-gradient(120deg, #1e4a76, #0b2b5c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container my-3 my-lg-4">
+    <!-- Header dengan ikon profesional FA6 -->
+    <div class="text-center mb-5">
+        <div class="d-flex align-items-center justify-content-center gap-3 flex-wrap">
+            <i class="fas fa-brain fa-2x" style="color: #0d6efd; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05));"></i>
+            <h1 class="display-4 fw-bold hiprog-title" style="font-size: 2.7rem;">HIPROG PROJECT</h1>
+            <i class="fas fa-robot fa-2x" style="color: #0d6efd; opacity: 0.9;"></i>
+        </div>
+        <div class="mt-3 d-flex flex-wrap justify-content-center gap-3">
+            <span class="badge-soft"><i class="fas fa-microchip me-1"></i> AI-Powered · HOTS Generator</span>
+            <span class="badge-soft"><i class="fas fa-file-alt me-1"></i> PDF / PPTX / Topik</span>
+            <span class="badge-soft"><i class="fas fa-gem me-1"></i> Higher Order Thinking</span>
+        </div>
+        <p class="text-muted mt-3 mx-auto" style="max-width: 640px; font-size: 0.95rem;">Buat soal HOTS otomatis dengan kecerdasan buatan. Upload dokumen atau tulis judul materi, pilih jenjang & kesulitan — hasil langsung terstruktur.</p>
+    </div>
+
+    <div class="row g-4">
+        <!-- Sisi kiri - Form dengan sentuhan profesional -->
+        <div class="col-lg-4">
+            <div class="glass-deep p-4 p-xl-5">
+                <!-- <div class="d-flex align-items-center gap-2 mb-4 pb-1 border-bottom">
+                    <div class="icon-bg"><i class="fas fa-sliders-h text-primary"></i></div>
+                    <h4 class="fw-bold mb-0" style="font-family: 'Outfit';">Konfigurasi AI</h4>
+                </div> -->
+                <form id="formSoal" enctype="multipart/form-data" class="form-custom">
+                    <!-- Jenjang Sekolah -->
+                    <div class="mb-4">
+                        <label><i class="fas fa-school me-2 text-primary"></i> Jenjang Sekolah</label>
+                        <select class="form-select" id="tingkat" required>
+                            <option value="SD">🏫 SD (Sekolah Dasar)</option>
+                            <option value="SMP">📚 SMP (Sekolah Menengah Pertama)</option>
+                            <option value="SMA/SMK">🎓 SMA / SMK (Menengah Atas)</option>
+                        </select>
+                    </div>
+                    <!-- Mata Pelajaran -->
+                    <div class="mb-4">
+                        <label><i class="fas fa-book-open me-2 text-primary"></i> Mata Pelajaran</label>
+                        <input type="text" class="form-control" id="mapel" placeholder="Contoh: IPA, Sejarah, Matematika" required>
+                    </div>
+                    <!-- Metode Sumber materi -->
+                    <div class="mb-4">
+                        <label class="mb-2"><i class="fas fa-database me-2 text-primary"></i> Sumber Materi</label>
+                        <ul class="nav nav-pills nav-pills-modern mb-3" id="pills-tab" role="tablist">
+                            <li class="nav-item w-50" role="presentation">
+                                <button class="nav-link active" id="btn-tab-file" data-bs-toggle="pill" data-bs-target="#tab-file" type="button" role="tab"><i class="fas fa-upload me-1"></i> Unggah File</button>
+                            </li>
+                            <li class="nav-item w-50" role="presentation">
+                                <button class="nav-link" id="btn-tab-teks" data-bs-toggle="pill" data-bs-target="#tab-teks" type="button" role="tab"><i class="fas fa-edit me-1"></i> Tulis Judul</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="pills-tabContent">
+                            <div class="tab-pane fade show active" id="tab-file" role="tabpanel">
+                                <div class="tab-modern-content">
+                                    <label class="form-label fw-semibold text-secondary"><i class="fas fa-file-pdf"></i> <i class="fas fa-file-powerpoint"></i> Dokumen Materi</label>
+                                    <input type="file" class="form-control" id="dokumen" accept=".pdf, .pptx">
+                                    <div class="form-text mt-1"><i class="fas fa-info-circle"></i> Ekstraksi teks otomatis (PDF/PPTX)</div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="tab-teks" role="tabpanel">
+                                <div class="tab-modern-content">
+                                    <label class="form-label fw-semibold text-secondary"><i class="fas fa-heading"></i> Topik / Judul Materi</label>
+                                    <textarea class="form-control" id="materiTeks" rows="3" placeholder="Contoh: Hukum Newton, Sumpah Pemuda, Persamaan Kuadrat"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Tingkat Kesulitan -->
+                    <div class="mb-4">
+                        <label><i class="fas fa-chart-line me-2 text-primary"></i> Tingkat Kesulitan</label>
+                        <select class="form-select" id="kesulitan" required>
+                            <option value="Mudah">🌱 Mudah (LOTS)</option>
+                            <option value="Sedang">⚖️ Sedang (MOTS)</option>
+                            <option value="Sukar/HOTS" selected>🔥 Sukar / HOTS (C4-C6)</option>
+                        </select>
+                    </div>
+                    <!-- Jumlah Soal -->
+                    <div class="mb-4">
+                        <label><i class="fas fa-list-ol me-2 text-primary"></i> Jumlah Soal</label>
+                        <input type="number" class="form-control" id="jumlah" min="1" max="10" value="5" required>
+                    </div>
+                    <!-- Switches dengan ikon elegan -->
+                    <div class="mb-3 d-flex justify-content-between align-items-center border-bottom pb-2">
+                        <label class="fw-semibold"><i class="fas fa-lightbulb text-warning me-2"></i> Sertakan Pembahasan</label>
+                        <div class="form-check form-switch switch-soft">
+                            <input class="form-check-input" type="checkbox" id="sertakanPenjelasan" checked>
+                        </div>
+                    </div>
+                    <div class="mb-4 d-flex justify-content-between align-items-center">
+                        <label class="fw-semibold"><i class="fas fa-scroll text-info me-2"></i> Ringkasan Materi</label>
+                        <div class="form-check form-switch switch-soft">
+                            <input class="form-check-input" type="checkbox" id="sertakanMateri">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-hiprog w-100 text-white" id="btnSubmit">
+                        <i class="fas fa-magic me-2"></i> Buat Soal HOTS
+                    </button>
+                </form>
+                <div class="mt-4 text-center small text-secondary">
+                    <i class="fas fa-shield-alt"></i>  HIPROG Engine
+                </div>
+            </div>
+        </div>
+
+        <!-- Sisi Kanan Output Modern & Dinamis -->
+        <div class="col-lg-8">
+            <div class="glass-deep p-4 p-xl-5" style="min-height: 550px; display: flex; flex-direction: column;">
+                <div class="d-flex align-items-center gap-2 border-bottom pb-3 mb-3 flex-wrap justify-content-between">
+                    <div class="d-flex gap-2 align-items-center">
+                        <i class="fas fa-file-alt fa-fw fs-4 text-primary"></i>
+                        <h4 class="fw-bold mb-0" style="font-family: 'Outfit';">Hasil Soal Cerdas</h4>
+                    </div>
+                    <span class="badge bg-light text-dark rounded-pill px-3 py-2"><i class="fas fa-robot me-1"></i> HIPROG · HOTS</span>
+                </div>
+                <!-- Loading dengan animasi halus -->
+                <div id="loading" class="text-center d-none my-5 py-5">
+                    <div class="loader-hiprog justify-content-center">
+                        <div class="spinner-border text-primary" style="width: 2.5rem; height: 2.5rem;"></div>
+                        <div class="spinner-border text-secondary" style="width: 2rem; height: 2rem;"></div>
+                    </div>
+                    <p class="mt-3 fw-semibold text-primary"><i class="fas fa-brain me-1"></i> Sistem sedang menyusun soal HOTS berkualitas...</p>
+                    <p class="text-muted small">Menganalisis materi & menghasilkan struktur soal mendalam</p>
+                </div>
+                <div id="outputMateri" class="mb-4"></div>
+                <div id="outputSoal" class="flex-grow-1">
+                    <div class="text-center py-5 px-4 bg-light rounded-4" style="border-radius: 2rem;">
+                        <i class="fas fa-microchip fs-1 text-secondary opacity-50 mb-2"></i>
+                        <p class="text-muted">Pilih metode input (unggah file / tulis judul), isi data, lalu klik <strong class="text-primary">Buat Soal HOTS</strong>. <br> AI akan menghasilkan soal HOTS + pembahasan sesuai standar kurikulum.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="text-center text-muted mt-5 pt-3 d-flex justify-content-center gap-3">
+        <span><i class="far fa-copyright"></i> 2025 HIPROG PROJECT</span>
+       
+        <span><i class="fas fa-shield-heart"></i> Premium Quality</span>
+    </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Mode input
+    let metodeAktif = "file";
+    const tabFileBtn = document.getElementById('btn-tab-file');
+    const tabTeksBtn = document.getElementById('btn-tab-teks');
+    if(tabFileBtn) tabFileBtn.addEventListener('click', () => { metodeAktif = "file"; });
+    if(tabTeksBtn) tabTeksBtn.addEventListener('click', () => { metodeAktif = "teks"; });
+    
+    const formEl = document.getElementById('formSoal');
+    const loadingDiv = document.getElementById('loading');
+    const outputSoalDiv = document.getElementById('outputSoal');
+    const outputMateriDiv = document.getElementById('outputMateri');
+    const btnSubmit = document.getElementById('btnSubmit');
+
+    // helper escapeHtml
+    function escapeHtml(unsafe) {
+        if (!unsafe) return '';
+        return unsafe.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) { return c; });
+    }
+
+    formEl.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const fileInput = document.getElementById('dokumen');
+        const selectedFile = fileInput.files[0];
+        const teksMateri = document.getElementById('materiTeks').value.trim();
+        const mapel = document.getElementById('mapel').value.trim();
+        
+        if (!mapel) {
+            alert("❌ Mata pelajaran harus diisi.");
+            return;
+        }
+        
+        if (metodeAktif === "file" && !selectedFile) {
+            alert("📁 Silakan unggah file PDF atau PPTX, atau beralih ke metode 'Tulis Judul'.");
+            return;
+        }
+        if (metodeAktif === "teks" && teksMateri === "") {
+            alert("✏️ Harap isi topik/judul materi pada tab 'Tulis Judul'.");
+            return;
+        }
+        
+        // Siapkan FormData
+        const formData = new FormData();
+        formData.append('tingkat', document.getElementById('tingkat').value);
+        formData.append('mapel', mapel);
+        formData.append('kesulitan', document.getElementById('kesulitan').value);
+        formData.append('jumlah', document.getElementById('jumlah').value);
+        formData.append('sertakanPenjelasan', document.getElementById('sertakanPenjelasan').checked);
+        formData.append('sertakanMateri', document.getElementById('sertakanMateri').checked);
+        
+        if (metodeAktif === "file") {
+            formData.append('dokumen', selectedFile);
+        } else {
+            formData.append('materiTeks', teksMateri);
+        }
+        
+        // UI loading
+        loadingDiv.classList.remove('d-none');
+        outputSoalDiv.innerHTML = '';
+        outputMateriDiv.innerHTML = '';
+        btnSubmit.disabled = true;
+        btnSubmit.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span> Memproses  ...`;
+        
+        try {
+            const response = await fetch('/api/generate-soal-dokumen', {
+                method: 'POST',
+                body: formData
+            });
+            
+            const result = await response.json();
+            loadingDiv.classList.add('d-none');
+            btnSubmit.disabled = false;
+            btnSubmit.innerHTML = `<i class="fas fa-magic me-2"></i> Buat Soal HOTS`;
+            
+            if (result.success) {
+                const data = result.data;
+                // Tampilkan Ringkasan Materi jika ada + checkbox
+                if (data.materi_terkait && data.materi_terkait.trim() !== "" && document.getElementById('sertakanMateri').checked) {
+                    outputMateriDiv.innerHTML = `
+                        <div class="ringkasan-modern p-4 mb-3">
+                            <div class="d-flex gap-2 align-items-center mb-2">
+                                <i class="fas fa-graduation-cap text-success fs-5"></i>
+                                <h6 class="fw-bold mb-0">📖 Ringkasan Materi</h6>
+                            </div>
+                            <div style="white-space: pre-line; font-size: 0.92rem; line-height: 1.55;">${escapeHtml(data.materi_terkait)}</div>
+                        </div>
+                    `;
+                } else if (document.getElementById('sertakanMateri').checked && (!data.materi_terkait || data.materi_terkait.trim() === "")) {
+                    outputMateriDiv.innerHTML = `<div class="alert alert-info"><i class="fas fa-info-circle"></i> Ringkasan materi tidak tersedia untuk sumber ini.</div>`;
+                }
+                
+                // Menampilkan soal
+                if (data.soal && Array.isArray(data.soal) && data.soal.length > 0) {
+                    let soalHtml = `<div class="d-flex justify-content-between align-items-center mb-3"><span class="fw-semibold"><i class="fas fa-check-circle text-primary"></i> ${data.soal.length} Soal HOTS Berhasil Dibuat</span><span class="badge bg-primary-soft text-primary px-3 py-2 rounded-pill" style="background:#e9f0ff;"><i class="fas fa-robot"></i> AI Generated</span></div>`;
+                    data.soal.forEach((s, idx) => {
+                        const nomor = s.no || idx+1;
+                        let opsiHtml = '';
+                        if (s.pilihan && Array.isArray(s.pilihan)) {
+                            s.pilihan.forEach(opt => {
+                                opsiHtml += `<div class="opsi-item d-flex"><span class="me-2 fw-bold text-primary">•</span> <span>${escapeHtml(opt)}</span></div>`;
+                            });
+                        } else {
+                            opsiHtml = `<div class="text-muted fst-italic">Opsi pilihan tidak tersedia</div>`;
+                        }
+                        const showPenjelasan = (s.penjelasan && document.getElementById('sertakanPenjelasan').checked);
+                        const penjelasanBlock = showPenjelasan ? `
+                            <div class="mt-3 p-3 rounded-3" style="background: #FEF9E6; border-left: 4px solid #f4b942;">
+                                <i class="fas fa-lightbulb text-warning me-1"></i> <strong class="small">Pembahasan & Analisis:</strong>
+                                <div class="mt-1 small" style="white-space: pre-line;">${escapeHtml(s.penjelasan)}</div>
+                            </div>
+                        ` : '';
+                        
+                        soalHtml += `
+                            <div class="soal-modern p-4 mb-4">
+                                <div class="d-flex flex-wrap justify-content-between align-items-start mb-2">
+                                    <span class="badge bg-primary rounded-pill px-3 py-2 mb-2"><i class="fas fa-question-circle me-1"></i> Soal No. ${nomor}</span>
+                                    <span class="badge bg-success-subtle text-success border-0 px-3 py-2"><i class="fas fa-key me-1"></i> Kunci Jawaban: ${escapeHtml(s.kunci_jawaban || 'Tersedia')}</span>
+                                </div>
+                                <div class="mb-3 fw-semibold" style="font-size: 1rem; line-height: 1.45;">${escapeHtml(s.pertanyaan)}</div>
+                                <div class="mt-2">${opsiHtml}</div>
+                                ${penjelasanBlock}
+                            </div>
+                        `;
+                    });
+                    outputSoalDiv.innerHTML = soalHtml;
+                } else {
+                    outputSoalDiv.innerHTML = `<div class="alert alert-warning"><i class="fas fa-exclamation-triangle"></i> AI tidak menghasilkan soal. Coba periksa materi atau ubah jumlah soal/kesulitan.</div>`;
+                }
+            } else {
+                outputSoalDiv.innerHTML = `<div class="alert alert-danger"><i class="fas fa-times-circle"></i> ${escapeHtml(result.message) || 'Backend error, pastikan server berjalan.'}</div>`;
+            }
+        } catch (err) {
+            console.error(err);
+            loadingDiv.classList.add('d-none');
+            btnSubmit.disabled = false;
+            btnSubmit.innerHTML = `<i class="fas fa-magic me-2"></i> Buat Soal HOTS`;
+            outputSoalDiv.innerHTML = `<div class="alert alert-danger"><i class="fas fa-server"></i> Gagal terhubung ke server. Pastikan backend Node.js berjalan di endpoint /api/generate-soal-dokumen.</div>`;
+        }
+    });
+</script>
+</body>
+</html>

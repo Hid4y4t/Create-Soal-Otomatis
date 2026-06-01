@@ -1,0 +1,21 @@
+{
+  "name": "apigemini",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@google/genai": "^2.4.0",
+    "express": "^5.2.1",
+    "multer": "^2.1.1",
+    "officeparser": "^7.0.3",
+    "pdf-parse": "^2.4.5",
+    "pdf-text-reader": "^5.1.1"
+  }
+}
